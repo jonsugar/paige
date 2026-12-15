@@ -1,4 +1,5 @@
 # Written by `pun migrate` from pint.json.
+# Written by `pun migrate` from pint.json.
 [extensions]
 laravel = "on"
 pest = "on"
@@ -14,10 +15,29 @@ not-path = ["tests/TestCase.php", "tmp"]
 "classes/modifier-keywords" = true
 "functions/backtick-to-shell-exec" = true
 "imports/global-namespace" = { import-classes = true, import-constants = true, import-functions = true }
-"operators/new-parentheses" = {anonymous-class = false,	named-class = false }
+"operators/new-parentheses" = { anonymous-class = false, named-class = false }
 
 [lint]
-sets = ["pest/coding-style", "rector-laravel/laravel-arrayaccess-to-method-call", "rector-laravel/laravel-array-str-functions-to-static-call", "rector-laravel/laravel-code-quality", "rector-laravel/laravel-collection", "rector-laravel/laravel-container-string-to-fully-qualified-name", "rector-laravel/laravel-eloquent-magic-method-to-query-builder", "rector-laravel/laravel-facade-aliases-to-full-names", "rector-laravel/laravel-factories", "rector-laravel/laravel-if-helpers", "rector-laravel/laravel-legacy-factories-to-classes", "rector/dead-code", "rector/code-quality", "rector/coding-style", "rector/type-declaration", "rector/privatization", "rector/php-polyfills", "rector/php-sets"]
+sets = [
+    "pest/coding-style",
+    "rector-laravel/laravel-arrayaccess-to-method-call",
+    "rector-laravel/laravel-array-str-functions-to-static-call",
+    "rector-laravel/laravel-code-quality",
+    "rector-laravel/laravel-collection",
+    "rector-laravel/laravel-container-string-to-fully-qualified-name",
+    "rector-laravel/laravel-eloquent-magic-method-to-query-builder",
+    "rector-laravel/laravel-facade-aliases-to-full-names",
+    "rector-laravel/laravel-factories",
+    "rector-laravel/laravel-if-helpers",
+    "rector-laravel/laravel-legacy-factories-to-classes",
+    "rector/dead-code",
+    "rector/code-quality",
+    "rector/coding-style",
+    "rector/type-declaration",
+    "rector/privatization",
+    "rector/php-polyfills",
+    "rector/php-sets",
+]
 exclude = ["bootstrap/providers.php", "rector.php"]
 
 [lint.rules]
@@ -47,11 +67,112 @@ exclude = ["bootstrap/providers.php", "rector.php"]
 "style/prefer-cast-over-intval" = "error"
 "control-flow/no-superfluous-elseif" = "error"
 "control-flow/no-useless-else" = "error"
-"classes/require-member-order" = { order = ["use_trait", "case", "constant", "constant_public", "constant_protected", "constant_private", "property_public", "property_protected", "property_private", "construct", "destruct", "magic", "phpunit", "method_abstract", "method_public_static", "method_public", "method_protected_static", "method_protected", "method_private_static", "method_private"], sort-algorithm = "none" }
+"classes/require-member-order" = { order = [
+    "use_trait",
+    "case",
+    "constant",
+    "constant_public",
+    "constant_protected",
+    "constant_private",
+    "property_public",
+    "property_protected",
+    "property_private",
+    "construct",
+    "destruct",
+    "magic",
+    "phpunit",
+    "method_abstract",
+    "method_public_static",
+    "method_public",
+    "method_protected_static",
+    "method_protected",
+    "method_private_static",
+    "method_private",
+], sort-algorithm = "none" }
 "classes/no-protected-in-final" = "error"
 "types/no-loose-comparison" = "error"
-"refactor/replace-function-with-static" = { items = [{ old-func-name = "array_add", new-class-name = 'Illuminate\Support\Arr', new-method-name = "add" }, { old-func-name = "array_collapse", new-class-name = 'Illuminate\Support\Arr', new-method-name = "collapse" }, { old-func-name = "array_divide", new-class-name = 'Illuminate\Support\Arr', new-method-name = "divide" }, { old-func-name = "array_dot", new-class-name = 'Illuminate\Support\Arr', new-method-name = "dot" }, { old-func-name = "array_except", new-class-name = 'Illuminate\Support\Arr', new-method-name = "except" }, { old-func-name = "array_flatten", new-class-name = 'Illuminate\Support\Arr', new-method-name = "flatten" }, { old-func-name = "array_forget", new-class-name = 'Illuminate\Support\Arr', new-method-name = "forget" }, { old-func-name = "array_get", new-class-name = 'Illuminate\Support\Arr', new-method-name = "get" }, { old-func-name = "array_has", new-class-name = 'Illuminate\Support\Arr', new-method-name = "has" }, { old-func-name = "array_only", new-class-name = 'Illuminate\Support\Arr', new-method-name = "only" }, { old-func-name = "array_pluck", new-class-name = 'Illuminate\Support\Arr', new-method-name = "pluck" }, { old-func-name = "array_prepend", new-class-name = 'Illuminate\Support\Arr', new-method-name = "prepend" }, { old-func-name = "array_pull", new-class-name = 'Illuminate\Support\Arr', new-method-name = "pull" }, { old-func-name = "array_random", new-class-name = 'Illuminate\Support\Arr', new-method-name = "random" }, { old-func-name = "array_sort", new-class-name = 'Illuminate\Support\Arr', new-method-name = "sort" }, { old-func-name = "array_sort_recursive", new-class-name = 'Illuminate\Support\Arr', new-method-name = "sortRecursive" }, { old-func-name = "array_where", new-class-name = 'Illuminate\Support\Arr', new-method-name = "where" }, { old-func-name = "array_wrap", new-class-name = 'Illuminate\Support\Arr', new-method-name = "wrap" }, { old-func-name = "array_set", new-class-name = 'Illuminate\Support\Arr', new-method-name = "set" }, { old-func-name = "camel_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "camel" }, { old-func-name = "ends_with", new-class-name = 'Illuminate\Support\Str', new-method-name = "endsWith" }, { old-func-name = "kebab_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "kebab" }, { old-func-name = "snake_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "snake" }, { old-func-name = "starts_with", new-class-name = 'Illuminate\Support\Str', new-method-name = "startsWith" }, { old-func-name = "str_after", new-class-name = 'Illuminate\Support\Str', new-method-name = "after" }, { old-func-name = "str_before", new-class-name = 'Illuminate\Support\Str', new-method-name = "before" }, { old-func-name = "str_finish", new-class-name = 'Illuminate\Support\Str', new-method-name = "finish" }, { old-func-name = "str_is", new-class-name = 'Illuminate\Support\Str', new-method-name = "is" }, { old-func-name = "str_limit", new-class-name = 'Illuminate\Support\Str', new-method-name = "limit" }, { old-func-name = "str_plural", new-class-name = 'Illuminate\Support\Str', new-method-name = "plural" }, { old-func-name = "str_random", new-class-name = 'Illuminate\Support\Str', new-method-name = "random" }, { old-func-name = "str_replace_array", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceArray" }, { old-func-name = "str_replace_first", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceFirst" }, { old-func-name = "str_replace_last", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceLast" }, { old-func-name = "str_singular", new-class-name = 'Illuminate\Support\Str', new-method-name = "singular" }, { old-func-name = "str_slug", new-class-name = 'Illuminate\Support\Str', new-method-name = "slug" }, { old-func-name = "str_start", new-class-name = 'Illuminate\Support\Str', new-method-name = "start" }, { old-func-name = "studly_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "studly" }, { old-func-name = "title_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "title" }] }
-"laravel/prefer-class-container-key" = { items = [{ old-service = "events", new-service = { class = { name = 'Illuminate\Contracts\Events\Dispatcher', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "config", new-service = { class = { name = 'Illuminate\Contracts\Config\Repository', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "log", new-service = { class = { name = 'Psr\Log\LoggerInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "router", new-service = { class = { name = 'Illuminate\Routing\Router', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "url", new-service = { class = { name = 'Illuminate\Contracts\Routing\UrlGenerator', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "redirect", new-service = { class = { name = 'Illuminate\Routing\Redirector', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "auth", new-service = { class = { name = 'Illuminate\Contracts\Auth\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "cookie", new-service = { class = { name = 'Illuminate\Cookie\CookieJar', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "db.factory", new-service = { class = { name = 'Illuminate\Database\Connectors\ConnectionFactory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "db", new-service = { class = { name = 'Illuminate\Database\ConnectionResolverInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "db.connection", new-service = { class = { name = 'Illuminate\Database\ConnectionInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "db.schema", new-service = { class = { name = 'Illuminate\Database\Schema\SQLiteBuilder', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "db.transactions", new-service = { class = { name = 'Illuminate\Database\DatabaseTransactionsManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "encrypter", new-service = { class = { name = 'Illuminate\Encryption\Encrypter', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "files", new-service = { class = { name = 'Illuminate\Filesystem\Filesystem', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "filesystem", new-service = { class = { name = 'Illuminate\Contracts\Filesystem\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "session", new-service = { class = { name = 'Illuminate\Session\SessionManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "session.store", new-service = { class = { name = 'Illuminate\Contracts\Session\Session', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "view", new-service = { class = { name = 'Illuminate\Contracts\View\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "blade.compiler", new-service = { class = { name = 'Illuminate\View\Compilers\CompilerInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "view.engine.resolver", new-service = { class = { name = 'Illuminate\View\Engines\EngineResolver', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "cache", new-service = { class = { name = 'Illuminate\Contracts\Cache\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "cache.store", new-service = { class = { name = 'Illuminate\Cache\Repository', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "memcached.connector", new-service = { class = { name = 'Illuminate\Cache\MemcachedConnector', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "queue", new-service = { class = { name = 'Illuminate\Queue\QueueManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "queue.connection", new-service = { class = { name = 'Illuminate\Contracts\Queue\Queue', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "queue.worker", new-service = { class = { name = 'Illuminate\Queue\Worker', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "composer", new-service = { class = { name = 'Illuminate\Support\Composer', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "hash", new-service = { class = { name = 'Illuminate\Hashing\HashManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "hash.driver", new-service = { class = { name = 'Illuminate\Contracts\Hashing\Hasher', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "mail.manager", new-service = { class = { name = 'Illuminate\Contracts\Mail\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "mailer", new-service = { class = { name = 'Illuminate\Mail\Mailer', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "auth.password", new-service = { class = { name = 'Illuminate\Contracts\Auth\PasswordBrokerFactory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "auth.password.broker", new-service = { class = { name = 'Illuminate\Contracts\Auth\PasswordBroker', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "redis", new-service = { class = { name = 'Illuminate\Contracts\Redis\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "translator", new-service = { class = { name = 'Illuminate\Contracts\Translation\Translator', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "validation.presence", new-service = { class = { name = 'Illuminate\Validation\DatabasePresenceVerifier', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "validator", new-service = { class = { name = 'Illuminate\Contracts\Validation\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }, { old-service = "command.tinker", new-service = { class = { name = 'Laravel\Tinker\Console\TinkerCommand', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } }] }
+"refactor/replace-function-with-static" = { items = [
+    { old-func-name = "array_add", new-class-name = 'Illuminate\Support\Arr', new-method-name = "add" },
+    { old-func-name = "array_collapse", new-class-name = 'Illuminate\Support\Arr', new-method-name = "collapse" },
+    { old-func-name = "array_divide", new-class-name = 'Illuminate\Support\Arr', new-method-name = "divide" },
+    { old-func-name = "array_dot", new-class-name = 'Illuminate\Support\Arr', new-method-name = "dot" },
+    { old-func-name = "array_except", new-class-name = 'Illuminate\Support\Arr', new-method-name = "except" },
+    { old-func-name = "array_flatten", new-class-name = 'Illuminate\Support\Arr', new-method-name = "flatten" },
+    { old-func-name = "array_forget", new-class-name = 'Illuminate\Support\Arr', new-method-name = "forget" },
+    { old-func-name = "array_get", new-class-name = 'Illuminate\Support\Arr', new-method-name = "get" },
+    { old-func-name = "array_has", new-class-name = 'Illuminate\Support\Arr', new-method-name = "has" },
+    { old-func-name = "array_only", new-class-name = 'Illuminate\Support\Arr', new-method-name = "only" },
+    { old-func-name = "array_pluck", new-class-name = 'Illuminate\Support\Arr', new-method-name = "pluck" },
+    { old-func-name = "array_prepend", new-class-name = 'Illuminate\Support\Arr', new-method-name = "prepend" },
+    { old-func-name = "array_pull", new-class-name = 'Illuminate\Support\Arr', new-method-name = "pull" },
+    { old-func-name = "array_random", new-class-name = 'Illuminate\Support\Arr', new-method-name = "random" },
+    { old-func-name = "array_sort", new-class-name = 'Illuminate\Support\Arr', new-method-name = "sort" },
+    { old-func-name = "array_sort_recursive", new-class-name = 'Illuminate\Support\Arr', new-method-name = "sortRecursive" },
+    { old-func-name = "array_where", new-class-name = 'Illuminate\Support\Arr', new-method-name = "where" },
+    { old-func-name = "array_wrap", new-class-name = 'Illuminate\Support\Arr', new-method-name = "wrap" },
+    { old-func-name = "array_set", new-class-name = 'Illuminate\Support\Arr', new-method-name = "set" },
+    { old-func-name = "camel_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "camel" },
+    { old-func-name = "ends_with", new-class-name = 'Illuminate\Support\Str', new-method-name = "endsWith" },
+    { old-func-name = "kebab_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "kebab" },
+    { old-func-name = "snake_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "snake" },
+    { old-func-name = "starts_with", new-class-name = 'Illuminate\Support\Str', new-method-name = "startsWith" },
+    { old-func-name = "str_after", new-class-name = 'Illuminate\Support\Str', new-method-name = "after" },
+    { old-func-name = "str_before", new-class-name = 'Illuminate\Support\Str', new-method-name = "before" },
+    { old-func-name = "str_finish", new-class-name = 'Illuminate\Support\Str', new-method-name = "finish" },
+    { old-func-name = "str_is", new-class-name = 'Illuminate\Support\Str', new-method-name = "is" },
+    { old-func-name = "str_limit", new-class-name = 'Illuminate\Support\Str', new-method-name = "limit" },
+    { old-func-name = "str_plural", new-class-name = 'Illuminate\Support\Str', new-method-name = "plural" },
+    { old-func-name = "str_random", new-class-name = 'Illuminate\Support\Str', new-method-name = "random" },
+    { old-func-name = "str_replace_array", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceArray" },
+    { old-func-name = "str_replace_first", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceFirst" },
+    { old-func-name = "str_replace_last", new-class-name = 'Illuminate\Support\Str', new-method-name = "replaceLast" },
+    { old-func-name = "str_singular", new-class-name = 'Illuminate\Support\Str', new-method-name = "singular" },
+    { old-func-name = "str_slug", new-class-name = 'Illuminate\Support\Str', new-method-name = "slug" },
+    { old-func-name = "str_start", new-class-name = 'Illuminate\Support\Str', new-method-name = "start" },
+    { old-func-name = "studly_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "studly" },
+    { old-func-name = "title_case", new-class-name = 'Illuminate\Support\Str', new-method-name = "title" },
+] }
+"laravel/prefer-class-container-key" = { items = [
+    { old-service = "events", new-service = { class = { name = 'Illuminate\Contracts\Events\Dispatcher', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "config", new-service = { class = { name = 'Illuminate\Contracts\Config\Repository', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "log", new-service = { class = { name = 'Psr\Log\LoggerInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "router", new-service = { class = { name = 'Illuminate\Routing\Router', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "url", new-service = { class = { name = 'Illuminate\Contracts\Routing\UrlGenerator', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "redirect", new-service = { class = { name = 'Illuminate\Routing\Redirector', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "auth", new-service = { class = { name = 'Illuminate\Contracts\Auth\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "cookie", new-service = { class = { name = 'Illuminate\Cookie\CookieJar', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "db.factory", new-service = { class = { name = 'Illuminate\Database\Connectors\ConnectionFactory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "db", new-service = { class = { name = 'Illuminate\Database\ConnectionResolverInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "db.connection", new-service = { class = { name = 'Illuminate\Database\ConnectionInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "db.schema", new-service = { class = { name = 'Illuminate\Database\Schema\SQLiteBuilder', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "db.transactions", new-service = { class = { name = 'Illuminate\Database\DatabaseTransactionsManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "encrypter", new-service = { class = { name = 'Illuminate\Encryption\Encrypter', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "files", new-service = { class = { name = 'Illuminate\Filesystem\Filesystem', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "filesystem", new-service = { class = { name = 'Illuminate\Contracts\Filesystem\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "session", new-service = { class = { name = 'Illuminate\Session\SessionManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "session.store", new-service = { class = { name = 'Illuminate\Contracts\Session\Session', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "view", new-service = { class = { name = 'Illuminate\Contracts\View\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "blade.compiler", new-service = { class = { name = 'Illuminate\View\Compilers\CompilerInterface', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "view.engine.resolver", new-service = { class = { name = 'Illuminate\View\Engines\EngineResolver', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "cache", new-service = { class = { name = 'Illuminate\Contracts\Cache\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "cache.store", new-service = { class = { name = 'Illuminate\Cache\Repository', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "memcached.connector", new-service = { class = { name = 'Illuminate\Cache\MemcachedConnector', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "queue", new-service = { class = { name = 'Illuminate\Queue\QueueManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "queue.connection", new-service = { class = { name = 'Illuminate\Contracts\Queue\Queue', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "queue.worker", new-service = { class = { name = 'Illuminate\Queue\Worker', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "composer", new-service = { class = { name = 'Illuminate\Support\Composer', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "hash", new-service = { class = { name = 'Illuminate\Hashing\HashManager', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "hash.driver", new-service = { class = { name = 'Illuminate\Contracts\Hashing\Hasher', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "mail.manager", new-service = { class = { name = 'Illuminate\Contracts\Mail\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "mailer", new-service = { class = { name = 'Illuminate\Mail\Mailer', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "auth.password", new-service = { class = { name = 'Illuminate\Contracts\Auth\PasswordBrokerFactory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "auth.password.broker", new-service = { class = { name = 'Illuminate\Contracts\Auth\PasswordBroker', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "redis", new-service = { class = { name = 'Illuminate\Contracts\Redis\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "translator", new-service = { class = { name = 'Illuminate\Contracts\Translation\Translator', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "validation.presence", new-service = { class = { name = 'Illuminate\Validation\DatabasePresenceVerifier', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "validator", new-service = { class = { name = 'Illuminate\Contracts\Validation\Factory', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+    { old-service = "command.tinker", new-service = { class = { name = 'Laravel\Tinker\Console\TinkerCommand', attributes = [] }, name = { name = "class", attributes = [] }, attributes = [] } },
+] }
 "refactor/rename-class" = { App = 'Illuminate\Support\Facades\App', Arr = 'Illuminate\Support\Arr', Artisan = 'Illuminate\Support\Facades\Artisan', Auth = 'Illuminate\Support\Facades\Auth', Blade = 'Illuminate\Support\Facades\Blade', Broadcast = 'Illuminate\Support\Facades\Broadcast', Bus = 'Illuminate\Support\Facades\Bus', Cache = 'Illuminate\Support\Facades\Cache', Config = 'Illuminate\Support\Facades\Config', Context = 'Illuminate\Support\Facades\Context', Cookie = 'Illuminate\Support\Facades\Cookie', Crypt = 'Illuminate\Support\Facades\Crypt', Date = 'Illuminate\Support\Facades\Date', DB = 'Illuminate\Support\Facades\DB', Eloquent = 'Illuminate\Database\Eloquent\Model', Event = 'Illuminate\Support\Facades\Event', File = 'Illuminate\Support\Facades\File', Gate = 'Illuminate\Support\Facades\Gate', Hash = 'Illuminate\Support\Facades\Hash', Http = 'Illuminate\Support\Facades\Http', Js = 'Illuminate\Support\Js', Lang = 'Illuminate\Support\Facades\Lang', Log = 'Illuminate\Support\Facades\Log', Mail = 'Illuminate\Support\Facades\Mail', Notification = 'Illuminate\Support\Facades\Notification', Number = 'Illuminate\Support\Number', Password = 'Illuminate\Support\Facades\Password', Process = 'Illuminate\Support\Facades\Process', Queue = 'Illuminate\Support\Facades\Queue', RateLimiter = 'Illuminate\Support\Facades\RateLimiter', Redirect = 'Illuminate\Support\Facades\Redirect', Request = 'Illuminate\Support\Facades\Request', Response = 'Illuminate\Support\Facades\Response', Route = 'Illuminate\Support\Facades\Route', Schema = 'Illuminate\Support\Facades\Schema', Session = 'Illuminate\Support\Facades\Session', Storage = 'Illuminate\Support\Facades\Storage', Str = 'Illuminate\Support\Str', URL = 'Illuminate\Support\Facades\URL', Validator = 'Illuminate\Support\Facades\Validator', View = 'Illuminate\Support\Facades\View', Vite = 'Illuminate\Support\Facades\Vite', 'Illuminate\Support\Facades\Input' = 'Illuminate\Support\Facades\Request', 'Illuminate\Http\Resources\Json\Resource' = 'Illuminate\Http\Resources\Json\JsonResource', 'Illuminate\Foundation\Testing\TestResponse' = 'Illuminate\Testing\TestResponse', 'Illuminate\Foundation\Testing\Assert' = 'Illuminate\Testing\Assert', 'Illuminate\Foundation\Http\Middleware\VerifyCsrfToken' = 'Illuminate\Foundation\Http\Middleware\PreventRequestForgery', 'Illuminate\Foundation\Http\Middleware\ValidateCsrfToken' = 'Illuminate\Foundation\Http\Middleware\PreventRequestForgery', 'Livewire\Volt\Component' = 'Livewire\Component' }
 "laravel-5.7/prefer-permanent-redirect" = "error"
 "laravel-5.7/add-parent-boot-call" = "error"
@@ -59,12 +180,67 @@ exclude = ["bootstrap/providers.php", "rector.php"]
 "laravel-5.7/add-mock-console-output-false" = "error"
 "laravel-5.7/add-login-event-guard" = "error"
 "laravel-5.8/prefer-deferrable-provider" = "error"
-"refactor/rename-method" = { items = [{ class = 'Illuminate\Auth\Access\Gate', old-method = "access", new-method = "inspect" }, { class = 'Illuminate\Support\Facades\Lang', old-method = "trans", new-method = "get" }, { class = 'Illuminate\Support\Facades\Lang', old-method = "transChoice", new-method = "choice" }, { class = 'Illuminate\Translation\Translator', old-method = "getFromJson", new-method = "get" }, { class = 'Illuminate\Support\Facades\Blade', old-method = "component", new-method = "aliasComponent" }, { class = 'Illuminate\Database\Eloquent\Concerns\HidesAttributes', old-method = "addHidden", new-method = "makeHidden" }, { class = 'Illuminate\Database\Eloquent\Concerns\HidesAttributes', old-method = "addVisible", new-method = "makeVisible" }, { class = 'Illuminate\Contracts\Queue\ShouldQueue', old-method = "retryAfter", new-method = "backoff" }, { class = 'Illuminate\Contracts\Queue\ShouldQueue', old-method = "timeoutAt", new-method = "retryUntil" }, { class = 'Illuminate\Testing\TestResponse', old-method = "decodeResponseJson", new-method = "json" }, { class = 'Illuminate\Support\Enumerable', old-method = "reduceWithKeys", new-method = "reduce" }, { class = 'Illuminate\Support\Enumerable', old-method = "reduceMany", new-method = "reduceSpread" }, { class = 'Illuminate\Mail\Message', old-method = "getSwiftMessage", new-method = "getSymfonyMessage" }, { class = 'Illuminate\Mail\Mailable', old-method = "withSwiftMessage", new-method = "withSymfonyMessage" }, { class = 'Illuminate\Notifications\Messages\MailMessage', old-method = "withSwiftMessage", new-method = "withSymfonyMessage" }, { class = 'Illuminate\Mail\Mailer', old-method = "getSwiftMailer", new-method = "getSymfonyTransport" }, { class = 'Illuminate\Mail\Mailer', old-method = "setSwiftMailer", new-method = "setSymfonyTransport" }, { class = 'Illuminate\Mail\MailManager', old-method = "createTransport", new-method = "createSymfonyTransport" }, { class = 'Illuminate\Testing\TestResponse', old-method = "assertDeleted", new-method = "assertModelMissing" }, { class = 'Illuminate\Support\Facades\Bus', old-method = "dispatchNow", new-method = "dispatchSync" }, { class = 'Illuminate\Foundation\Bus\Dispatchable', old-method = "dispatchNow", new-method = "dispatchSync" }, { class = 'Illuminate\Foundation\Bus\DispatchesJobs', old-method = "dispatchNow", new-method = "dispatchSync" }, { class = 'Illuminate\Http\Request', old-method = "get", new-method = "input" }, { class = 'Illuminate\Support\Facades\Request', old-method = "get", new-method = "input" }, { class = "SplObjectStorage", old-method = "contains", new-method = "offsetExists" }, { class = "SplObjectStorage", old-method = "attach", new-method = "offsetSet" }, { class = "SplObjectStorage", old-method = "detach", new-method = "offsetUnset" }, { class = "PDO", old-method = "pgsqlCopyFromArray", new-method = "copyFromArray" }, { class = "PDO", old-method = "pgsqlCopyFromFile", new-method = "copyFromFile" }, { class = "PDO", old-method = "pgsqlCopyToArray", new-method = "copyToArray" }, { class = "PDO", old-method = "pgsqlCopyToFile", new-method = "copyToFile" }, { class = "PDO", old-method = "pgsqlGetNotify", new-method = "getNotify" }, { class = "PDO", old-method = "pgsqlGetPid", new-method = "getPid" }, { class = "PDO", old-method = "pgsqlLOBCreate", new-method = "lobCreate" }, { class = "PDO", old-method = "pgsqlLOBOpen", new-method = "lobOpen" }, { class = "PDO", old-method = "pgsqlLOBUnlink", new-method = "lobUnlink" }, { class = "PDO", old-method = "sqliteCreateAggregate", new-method = "createAggregate" }, { class = "PDO", old-method = "sqliteCreateCollation", new-method = "createCollation" }, { class = "PDO", old-method = "sqliteCreateFunction", new-method = "createFunction" }] }
-"refactor/change-method-visibility" = { items = [{ class = 'Illuminate\Foundation\Http\FormRequest', method = "validationData", visibility = 1 }, { class = 'Illuminate\Foundation\Exceptions\Handler', method = "ignore", visibility = 1 }] }
-"refactor/add-param-type" = { items = [{ class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "report", position = 0, param-type = '\Throwable' }, { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "shouldReport", position = 0, param-type = '\Throwable' }, { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "render", position = 1, param-type = '\Throwable' }, { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "renderForConsole", position = 1, param-type = '\Throwable' }] }
-"refactor/add-argument-default" = { items = [{ class = 'Illuminate\Contracts\Events\Dispatcher', method = "listen", position = 1 }] }
+"refactor/rename-method" = { items = [
+    { class = 'Illuminate\Auth\Access\Gate', old-method = "access", new-method = "inspect" },
+    { class = 'Illuminate\Support\Facades\Lang', old-method = "trans", new-method = "get" },
+    { class = 'Illuminate\Support\Facades\Lang', old-method = "transChoice", new-method = "choice" },
+    { class = 'Illuminate\Translation\Translator', old-method = "getFromJson", new-method = "get" },
+    { class = 'Illuminate\Support\Facades\Blade', old-method = "component", new-method = "aliasComponent" },
+    { class = 'Illuminate\Database\Eloquent\Concerns\HidesAttributes', old-method = "addHidden", new-method = "makeHidden" },
+    { class = 'Illuminate\Database\Eloquent\Concerns\HidesAttributes', old-method = "addVisible", new-method = "makeVisible" },
+    { class = 'Illuminate\Contracts\Queue\ShouldQueue', old-method = "retryAfter", new-method = "backoff" },
+    { class = 'Illuminate\Contracts\Queue\ShouldQueue', old-method = "timeoutAt", new-method = "retryUntil" },
+    { class = 'Illuminate\Testing\TestResponse', old-method = "decodeResponseJson", new-method = "json" },
+    { class = 'Illuminate\Support\Enumerable', old-method = "reduceWithKeys", new-method = "reduce" },
+    { class = 'Illuminate\Support\Enumerable', old-method = "reduceMany", new-method = "reduceSpread" },
+    { class = 'Illuminate\Mail\Message', old-method = "getSwiftMessage", new-method = "getSymfonyMessage" },
+    { class = 'Illuminate\Mail\Mailable', old-method = "withSwiftMessage", new-method = "withSymfonyMessage" },
+    { class = 'Illuminate\Notifications\Messages\MailMessage', old-method = "withSwiftMessage", new-method = "withSymfonyMessage" },
+    { class = 'Illuminate\Mail\Mailer', old-method = "getSwiftMailer", new-method = "getSymfonyTransport" },
+    { class = 'Illuminate\Mail\Mailer', old-method = "setSwiftMailer", new-method = "setSymfonyTransport" },
+    { class = 'Illuminate\Mail\MailManager', old-method = "createTransport", new-method = "createSymfonyTransport" },
+    { class = 'Illuminate\Testing\TestResponse', old-method = "assertDeleted", new-method = "assertModelMissing" },
+    { class = 'Illuminate\Support\Facades\Bus', old-method = "dispatchNow", new-method = "dispatchSync" },
+    { class = 'Illuminate\Foundation\Bus\Dispatchable', old-method = "dispatchNow", new-method = "dispatchSync" },
+    { class = 'Illuminate\Foundation\Bus\DispatchesJobs', old-method = "dispatchNow", new-method = "dispatchSync" },
+    { class = 'Illuminate\Http\Request', old-method = "get", new-method = "input" },
+    { class = 'Illuminate\Support\Facades\Request', old-method = "get", new-method = "input" },
+    { class = "SplObjectStorage", old-method = "contains", new-method = "offsetExists" },
+    { class = "SplObjectStorage", old-method = "attach", new-method = "offsetSet" },
+    { class = "SplObjectStorage", old-method = "detach", new-method = "offsetUnset" },
+    { class = "PDO", old-method = "pgsqlCopyFromArray", new-method = "copyFromArray" },
+    { class = "PDO", old-method = "pgsqlCopyFromFile", new-method = "copyFromFile" },
+    { class = "PDO", old-method = "pgsqlCopyToArray", new-method = "copyToArray" },
+    { class = "PDO", old-method = "pgsqlCopyToFile", new-method = "copyToFile" },
+    { class = "PDO", old-method = "pgsqlGetNotify", new-method = "getNotify" },
+    { class = "PDO", old-method = "pgsqlGetPid", new-method = "getPid" },
+    { class = "PDO", old-method = "pgsqlLOBCreate", new-method = "lobCreate" },
+    { class = "PDO", old-method = "pgsqlLOBOpen", new-method = "lobOpen" },
+    { class = "PDO", old-method = "pgsqlLOBUnlink", new-method = "lobUnlink" },
+    { class = "PDO", old-method = "sqliteCreateAggregate", new-method = "createAggregate" },
+    { class = "PDO", old-method = "sqliteCreateCollation", new-method = "createCollation" },
+    { class = "PDO", old-method = "sqliteCreateFunction", new-method = "createFunction" },
+] }
+"refactor/change-method-visibility" = { items = [
+    { class = 'Illuminate\Foundation\Http\FormRequest', method = "validationData", visibility = 1 },
+    { class = 'Illuminate\Foundation\Exceptions\Handler', method = "ignore", visibility = 1 },
+] }
+"refactor/add-param-type" = { items = [
+    { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "report", position = 0, param-type = '\Throwable' },
+    { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "shouldReport", position = 0, param-type = '\Throwable' },
+    { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "render", position = 1, param-type = '\Throwable' },
+    { class-name = 'Illuminate\Contracts\Debug\ExceptionHandler', method-name = "renderForConsole", position = 1, param-type = '\Throwable' },
+] }
+"refactor/add-argument-default" = { items = [
+    { class = 'Illuminate\Contracts\Events\Dispatcher', method = "listen", position = 1 },
+] }
 "laravel-8/add-parent-register-call" = "error"
-"refactor/rename-property" = { items = [{ type = 'Illuminate\Support\Manager', old-property = "app", new-property = "container" }, { type = 'Illuminate\Contracts\Queue\ShouldQueue', old-property = "retryAfter", new-property = "backoff" }, { type = 'Illuminate\Contracts\Queue\ShouldQueue', old-property = "timeoutAt", new-property = "retryUntil" }, { type = 'Illuminate\Foundation\Http\Kernel', old-property = "routeMiddleware", new-property = "middlewareAliases" }] }
+"refactor/rename-property" = { items = [
+    { type = 'Illuminate\Support\Manager', old-property = "app", new-property = "container" },
+    { type = 'Illuminate\Contracts\Queue\ShouldQueue', old-property = "retryAfter", new-property = "backoff" },
+    { type = 'Illuminate\Contracts\Queue\ShouldQueue', old-property = "timeoutAt", new-property = "retryUntil" },
+    { type = 'Illuminate\Foundation\Http\Kernel', old-property = "routeMiddleware", new-property = "middlewareAliases" },
+] }
 "laravel-9/prefer-fake-helper" = "error"
 "laravel-9/prefer-attribute-accessor" = "error"
 "laravel-10/prefer-date-casts" = "error"
@@ -117,18 +293,83 @@ exclude = ["bootstrap/providers.php", "rector.php"]
 "faker-1/no-faker-property-access" = "error"
 "livewire-3/prefer-url-attribute" = "error"
 "livewire-3/prefer-computed-attribute" = "error"
-"refactor/rename-attribute" = { items = [{ old-attribute = 'Livewire\Attributes\Rule', new-attribute = 'Livewire\Attributes\Validate' }] }
+"refactor/rename-attribute" = { items = [
+    { old-attribute = 'Livewire\Attributes\Rule', new-attribute = 'Livewire\Attributes\Validate' },
+] }
 "cashier-13/prefer-stripe-method" = "error"
 "control-flow/no-return-assignment" = { skip-commented = true }
 "style/prefer-empty-string-compare" = { identical-or-greater-only = true }
 "style/prefer-class-constant" = { namespaced-only = true }
 "php-8.6/prefer-clamp" = "error"
 "php-8.6/prefer-readonly-property-default" = "error"
-"refactor/remove-function-argument" = { items = [{ function = "ldap_first_attribute", argument-position = 2 }, { function = "openssl_pkey_derive", argument-position = 2 }, { function = "get_defined_functions", argument-position = 0 }] }
-"refactor/rename-cast" = { items = [{ from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Double', from-cast-kind = 3, to-cast-kind = 2 }, { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Int_', from-cast-kind = 2, to-cast-kind = 1 }, { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Bool_', from-cast-kind = 2, to-cast-kind = 1 }, { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Double', from-cast-kind = 1, to-cast-kind = 2 }, { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\String_', from-cast-kind = 2, to-cast-kind = 1 }] }
-"refactor/replace-static-with-function" = { items = [{ class = 'Nette\Utils\Strings', method = "startsWith", function = "str_starts_with" }, { class = 'Nette\Utils\Strings', method = "endsWith", function = "str_ends_with" }, { class = 'Nette\Utils\Strings', method = "contains", function = "str_contains" }] }
-"refactor/rename-class-constant" = { items = [{ old-class = "PDO", old-constant = "DBLIB_ATTR_CONNECTION_TIMEOUT", new-class = 'Pdo\Dblib', new-constant = "ATTR_CONNECTION_TIMEOUT" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_QUERY_TIMEOUT", new-class = 'Pdo\Dblib', new-constant = "ATTR_QUERY_TIMEOUT" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_STRINGIFY_UNIQUEIDENTIFIER", new-class = 'Pdo\Dblib', new-constant = "ATTR_STRINGIFY_UNIQUEIDENTIFIER" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_VERSION", new-class = 'Pdo\Dblib', new-constant = "ATTR_VERSION" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_TDS_VERSION", new-class = 'Pdo\Dblib', new-constant = "ATTR_TDS_VERSION" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_SKIP_EMPTY_ROWSETS", new-class = 'Pdo\Dblib', new-constant = "ATTR_SKIP_EMPTY_ROWSETS" }, { old-class = "PDO", old-constant = "DBLIB_ATTR_DATETIME_CONVERT", new-class = 'Pdo\Dblib', new-constant = "ATTR_DATETIME_CONVERT" }, { old-class = "PDO", old-constant = "FB_ATTR_DATE_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_DATE_FORMAT" }, { old-class = "PDO", old-constant = "FB_ATTR_TIME_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_TIME_FORMAT" }, { old-class = "PDO", old-constant = "FB_ATTR_TIMESTAMP_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_TIMESTAMP_FORMAT" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_USE_BUFFERED_QUERY", new-class = 'Pdo\Mysql', new-constant = "ATTR_USE_BUFFERED_QUERY" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_LOCAL_INFILE", new-class = 'Pdo\Mysql', new-constant = "ATTR_LOCAL_INFILE" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_LOCAL_INFILE_DIRECTORY", new-class = 'Pdo\Mysql', new-constant = "ATTR_LOCAL_INFILE_DIRECTORY" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_INIT_COMMAND", new-class = 'Pdo\Mysql', new-constant = "ATTR_INIT_COMMAND" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_MAX_BUFFER_SIZE", new-class = 'Pdo\Mysql', new-constant = "ATTR_MAX_BUFFER_SIZE" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_READ_DEFAULT_FILE", new-class = 'Pdo\Mysql', new-constant = "ATTR_READ_DEFAULT_FILE" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_READ_DEFAULT_GROUP", new-class = 'Pdo\Mysql', new-constant = "ATTR_READ_DEFAULT_GROUP" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_COMPRESS", new-class = 'Pdo\Mysql', new-constant = "ATTR_COMPRESS" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_DIRECT_QUERY", new-class = 'Pdo\Mysql', new-constant = "ATTR_DIRECT_QUERY" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_FOUND_ROWS", new-class = 'Pdo\Mysql', new-constant = "ATTR_FOUND_ROWS" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_IGNORE_SPACE", new-class = 'Pdo\Mysql', new-constant = "ATTR_IGNORE_SPACE" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_KEY", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_KEY" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CERT", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CERT" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CA", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CA" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CAPATH", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CAPATH" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CIPHER", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CIPHER" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_VERIFY_SERVER_CERT", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_VERIFY_SERVER_CERT" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_SERVER_PUBLIC_KEY", new-class = 'Pdo\Mysql', new-constant = "ATTR_SERVER_PUBLIC_KEY" }, { old-class = "PDO", old-constant = "MYSQL_ATTR_MULTI_STATEMENTS", new-class = 'Pdo\Mysql', new-constant = "ATTR_MULTI_STATEMENTS" }, { old-class = "PDO", old-constant = "ODBC_ATTR_USE_CURSOR_LIBRARY", new-class = 'Pdo\Odbc', new-constant = "ATTR_USE_CURSOR_LIBRARY" }, { old-class = "PDO", old-constant = "ODBC_ATTR_ASSUME_UTF8", new-class = 'Pdo\Odbc', new-constant = "ATTR_ASSUME_UTF8" }, { old-class = "PDO", old-constant = "ODBC_SQL_USE_IF_NEEDED", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_IF_NEEDED" }, { old-class = "PDO", old-constant = "ODBC_SQL_USE_DRIVER", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_DRIVER" }, { old-class = "PDO", old-constant = "ODBC_SQL_USE_ODBC", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_ODBC" }, { old-class = "PDO", old-constant = "PGSQL_ATTR_DISABLE_PREPARES", new-class = 'Pdo\Pgsql', new-constant = "ATTR_DISABLE_PREPARES" }, { old-class = "PDO", old-constant = "SQLITE_ATTR_EXTENDED_RESULT_CODES", new-class = 'Pdo\Sqlite', new-constant = "ATTR_EXTENDED_RESULT_CODES" }, { old-class = "PDO", old-constant = "SQLITE_ATTR_OPEN_FLAGS", new-class = 'Pdo\Sqlite', new-constant = "OPEN_FLAGS" }, { old-class = "PDO", old-constant = "SQLITE_ATTR_READONLY_STATEMENT", new-class = 'Pdo\Sqlite', new-constant = "ATTR_READONLY_STATEMENT" }, { old-class = "PDO", old-constant = "SQLITE_DETERMINISTIC", new-class = 'Pdo\Sqlite', new-constant = "DETERMINISTIC" }, { old-class = "PDO", old-constant = "SQLITE_OPEN_READONLY", new-class = 'Pdo\Sqlite', new-constant = "OPEN_READONLY" }, { old-class = "PDO", old-constant = "SQLITE_OPEN_READWRITE", new-class = 'Pdo\Sqlite', new-constant = "OPEN_READWRITE" }, { old-class = "PDO", old-constant = "SQLITE_OPEN_CREATE", new-class = 'Pdo\Sqlite', new-constant = "OPEN_CREATE" }] }
-"refactor/remove-function-call" = { items = ["curl_close", "curl_share_close", "finfo_close", "imagedestroy", "xml_parser_free"] }
+"refactor/remove-function-argument" = { items = [
+    { function = "ldap_first_attribute", argument-position = 2 },
+    { function = "openssl_pkey_derive", argument-position = 2 },
+    { function = "get_defined_functions", argument-position = 0 },
+] }
+"refactor/rename-cast" = { items = [
+    { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Double', from-cast-kind = 3, to-cast-kind = 2 },
+    { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Int_', from-cast-kind = 2, to-cast-kind = 1 },
+    { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Bool_', from-cast-kind = 2, to-cast-kind = 1 },
+    { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\Double', from-cast-kind = 1, to-cast-kind = 2 },
+    { from-cast-expr-class = 'PhpParser\Node\Expr\Cast\String_', from-cast-kind = 2, to-cast-kind = 1 },
+] }
+"refactor/replace-static-with-function" = { items = [
+    { class = 'Nette\Utils\Strings', method = "startsWith", function = "str_starts_with" },
+    { class = 'Nette\Utils\Strings', method = "endsWith", function = "str_ends_with" },
+    { class = 'Nette\Utils\Strings', method = "contains", function = "str_contains" },
+] }
+"refactor/rename-class-constant" = { items = [
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_CONNECTION_TIMEOUT", new-class = 'Pdo\Dblib', new-constant = "ATTR_CONNECTION_TIMEOUT" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_QUERY_TIMEOUT", new-class = 'Pdo\Dblib', new-constant = "ATTR_QUERY_TIMEOUT" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_STRINGIFY_UNIQUEIDENTIFIER", new-class = 'Pdo\Dblib', new-constant = "ATTR_STRINGIFY_UNIQUEIDENTIFIER" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_VERSION", new-class = 'Pdo\Dblib', new-constant = "ATTR_VERSION" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_TDS_VERSION", new-class = 'Pdo\Dblib', new-constant = "ATTR_TDS_VERSION" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_SKIP_EMPTY_ROWSETS", new-class = 'Pdo\Dblib', new-constant = "ATTR_SKIP_EMPTY_ROWSETS" },
+    { old-class = "PDO", old-constant = "DBLIB_ATTR_DATETIME_CONVERT", new-class = 'Pdo\Dblib', new-constant = "ATTR_DATETIME_CONVERT" },
+    { old-class = "PDO", old-constant = "FB_ATTR_DATE_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_DATE_FORMAT" },
+    { old-class = "PDO", old-constant = "FB_ATTR_TIME_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_TIME_FORMAT" },
+    { old-class = "PDO", old-constant = "FB_ATTR_TIMESTAMP_FORMAT", new-class = 'Pdo\Firebird', new-constant = "ATTR_TIMESTAMP_FORMAT" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_USE_BUFFERED_QUERY", new-class = 'Pdo\Mysql', new-constant = "ATTR_USE_BUFFERED_QUERY" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_LOCAL_INFILE", new-class = 'Pdo\Mysql', new-constant = "ATTR_LOCAL_INFILE" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_LOCAL_INFILE_DIRECTORY", new-class = 'Pdo\Mysql', new-constant = "ATTR_LOCAL_INFILE_DIRECTORY" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_INIT_COMMAND", new-class = 'Pdo\Mysql', new-constant = "ATTR_INIT_COMMAND" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_MAX_BUFFER_SIZE", new-class = 'Pdo\Mysql', new-constant = "ATTR_MAX_BUFFER_SIZE" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_READ_DEFAULT_FILE", new-class = 'Pdo\Mysql', new-constant = "ATTR_READ_DEFAULT_FILE" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_READ_DEFAULT_GROUP", new-class = 'Pdo\Mysql', new-constant = "ATTR_READ_DEFAULT_GROUP" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_COMPRESS", new-class = 'Pdo\Mysql', new-constant = "ATTR_COMPRESS" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_DIRECT_QUERY", new-class = 'Pdo\Mysql', new-constant = "ATTR_DIRECT_QUERY" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_FOUND_ROWS", new-class = 'Pdo\Mysql', new-constant = "ATTR_FOUND_ROWS" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_IGNORE_SPACE", new-class = 'Pdo\Mysql', new-constant = "ATTR_IGNORE_SPACE" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_KEY", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_KEY" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CERT", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CERT" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CA", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CA" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CAPATH", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CAPATH" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_CIPHER", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_CIPHER" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SSL_VERIFY_SERVER_CERT", new-class = 'Pdo\Mysql', new-constant = "ATTR_SSL_VERIFY_SERVER_CERT" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_SERVER_PUBLIC_KEY", new-class = 'Pdo\Mysql', new-constant = "ATTR_SERVER_PUBLIC_KEY" },
+    { old-class = "PDO", old-constant = "MYSQL_ATTR_MULTI_STATEMENTS", new-class = 'Pdo\Mysql', new-constant = "ATTR_MULTI_STATEMENTS" },
+    { old-class = "PDO", old-constant = "ODBC_ATTR_USE_CURSOR_LIBRARY", new-class = 'Pdo\Odbc', new-constant = "ATTR_USE_CURSOR_LIBRARY" },
+    { old-class = "PDO", old-constant = "ODBC_ATTR_ASSUME_UTF8", new-class = 'Pdo\Odbc', new-constant = "ATTR_ASSUME_UTF8" },
+    { old-class = "PDO", old-constant = "ODBC_SQL_USE_IF_NEEDED", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_IF_NEEDED" },
+    { old-class = "PDO", old-constant = "ODBC_SQL_USE_DRIVER", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_DRIVER" },
+    { old-class = "PDO", old-constant = "ODBC_SQL_USE_ODBC", new-class = 'Pdo\Odbc', new-constant = "SQL_USE_ODBC" },
+    { old-class = "PDO", old-constant = "PGSQL_ATTR_DISABLE_PREPARES", new-class = 'Pdo\Pgsql', new-constant = "ATTR_DISABLE_PREPARES" },
+    { old-class = "PDO", old-constant = "SQLITE_ATTR_EXTENDED_RESULT_CODES", new-class = 'Pdo\Sqlite', new-constant = "ATTR_EXTENDED_RESULT_CODES" },
+    { old-class = "PDO", old-constant = "SQLITE_ATTR_OPEN_FLAGS", new-class = 'Pdo\Sqlite', new-constant = "OPEN_FLAGS" },
+    { old-class = "PDO", old-constant = "SQLITE_ATTR_READONLY_STATEMENT", new-class = 'Pdo\Sqlite', new-constant = "ATTR_READONLY_STATEMENT" },
+    { old-class = "PDO", old-constant = "SQLITE_DETERMINISTIC", new-class = 'Pdo\Sqlite', new-constant = "DETERMINISTIC" },
+    { old-class = "PDO", old-constant = "SQLITE_OPEN_READONLY", new-class = 'Pdo\Sqlite', new-constant = "OPEN_READONLY" },
+    { old-class = "PDO", old-constant = "SQLITE_OPEN_READWRITE", new-class = 'Pdo\Sqlite', new-constant = "OPEN_READWRITE" },
+    { old-class = "PDO", old-constant = "SQLITE_OPEN_CREATE", new-class = 'Pdo\Sqlite', new-constant = "OPEN_CREATE" },
+] }
+"refactor/remove-function-call" = { items = [
+    "curl_close",
+    "curl_share_close",
+    "finfo_close",
+    "imagedestroy",
+    "xml_parser_free",
+] }
 "refactor/rename-constant" = { FILTER_DEFAULT = "FILTER_UNSAFE_RAW" }
 "pest/prefer-chained-expect" = "off"
 "refactor/add-override-attribute" = "off"
@@ -138,12 +379,28 @@ exclude = ["bootstrap/providers.php", "rector.php"]
 "complexity/no-redundant-nullsafe" = "off"
 
 [[lint.overrides]]
-files = ["app", "bootstrap/app.php", "config", "database", "public", "routes", "tests"]
+files = [
+    "app",
+    "bootstrap/app.php",
+    "config",
+    "database",
+    "public",
+    "routes",
+    "tests",
+]
 rules = { "complexity/no-redundant-nullsafe" = "error" }
 
 [analyse]
 preset = "phpstan/level_max"
-paths = ["app", "bootstrap/app.php", "config", "database", "public", "routes", "tests"]
+paths = [
+    "app",
+    "bootstrap/app.php",
+    "config",
+    "database",
+    "public",
+    "routes",
+    "tests",
+]
 
 [analyse.rules]
 # BUG: pun analyse reports faliures for some rules while phpstan has no issues.
