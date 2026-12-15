@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/jonsugar/Library/Application Support/Herd/bin/php85",
+            "args": [
+                "/Users/jonsugar/Projects/PHP/Laravel/Sites/laravel-starter-react/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

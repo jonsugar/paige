@@ -1,0 +1,17 @@
+parameters:
+
+    paths:
+        - app
+        - bootstrap/app.php
+        - config
+        - database
+        - public
+        - routes
+        - tests
+
+    level: max
+
+    tmpDir: /tmp/phpstan
+
+
+

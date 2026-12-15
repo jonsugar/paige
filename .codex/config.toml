@@ -1,0 +1,7 @@
+sandbox_mode = "workspace-write"
+model_verbosity = "high"
+model_reasoning_summary = "detailed"
+
+[mcp_servers.laravel-boost]
+command = "php"
+args = ["artisan", "boost:mcp"]
