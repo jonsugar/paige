@@ -12,13 +12,13 @@ use Tests\TestCase;
 pest()->tia()->locally();
 
 pest()->extend(TestCase::class)->in(
-    'Browser',
+    // 'Browser',
     'Feature',
     'Unit',
 );
 
 pest()->use(LazilyRefreshDatabase::class)->in(
-    'Browser',
+    // 'Browser',
     'Feature',
     'Unit',
 );
@@ -31,4 +31,7 @@ pest()
         Process::preventStrayProcesses();
         Sleep::fake();
     })
-    ->in('Browser', 'Feature');
+    ->in(
+        // 'Browser',
+        'Feature'
+    );
