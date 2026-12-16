@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\PricingController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserEmailResetNotificationController;
@@ -14,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', static fn () => Inertia::render('welcome'))->name('home');
+Route::get('services', [ServiceController::class, 'index'])->name('service.index');
+Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
+Route::get('contact', [ContactMessageController::class, 'create'])->name('contact-message.create');
+Route::post('contact', [ContactMessageController::class, 'store'])
+    ->middleware('throttle:5,1,contact')
+    ->name('contact-message.store');
 
 Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('dashboard', static fn () => Inertia::render('dashboard'))->name('dashboard');

@@ -1,0 +1,134 @@
+@font-face {
+    font-family: Nunito;
+    src: url('./nunito-latin.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-coaching: Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif;
+    --color-coaching-paper: #fcf7ef;
+    --color-coaching-ink: #2a102c;
+    --color-coaching-purple: #711587;
+    --color-coaching-green: #07543a;
+    --color-coaching-gold: #ffc330;
+    --color-coaching-line: #d9d0c9;
+    --color-coaching-sage: #e3edda;
+}
+
+@utility coaching-container {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.4vw, 4rem);
+}
+
+@utility coaching-section {
+    padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+@utility coaching-heading {
+    font-size: clamp(2rem, 4.45vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+@utility coaching-violet {
+    background: radial-gradient(
+        ellipse at 73% 2%,
+        #8a209c 0%,
+        #691379 35%,
+        #3b0a49 76%
+    );
+}
+
+@utility coaching-emerald {
+    background: linear-gradient(125deg, #00432f 12%, #08613c 58%, #00814c);
+}
+
+@utility coaching-link {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+@utility coaching-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 0.8rem;
+    padding: 0.625rem 1.125rem;
+    text-align: center;
+    font-weight: 900;
+    line-height: 1.15;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+@utility coaching-button-gold {
+    background: linear-gradient(130deg, #ffb91b, #ffcd51);
+    color: var(--color-coaching-ink);
+
+    &:hover {
+        background: #ffda72;
+    }
+}
+
+@utility coaching-button-outline {
+    border-color: currentColor;
+
+    &:hover {
+        background-color: #71208618;
+    }
+}
+
+.coaching-site :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+.coaching-site ::selection {
+    background-color: var(--color-coaching-gold);
+    color: var(--color-coaching-ink);
+}
+
+.coaching-hero {
+    isolation: isolate;
+
+    &::before,
+    &::after {
+        position: absolute;
+        z-index: -1;
+        width: clamp(13rem, 24vw, 27rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #9424a3, #431052);
+        content: '';
+        pointer-events: none;
+    }
+
+    &::before {
+        top: 0;
+        right: 0;
+        transform: translate(64%, -61%);
+    }
+
+    &::after {
+        bottom: 0;
+        left: 0;
+        transform: translate(-65%, 67%);
+    }
+}
