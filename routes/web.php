@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SiteAccessController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserEmailResetNotificationController;
 use App\Http\Controllers\UserEmailVerificationController;
@@ -15,6 +16,11 @@ use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\UserTwoFactorAuthenticationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+Route::get('site-access', [SiteAccessController::class, 'create'])->name('site-access.create');
+Route::post('site-access', [SiteAccessController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('site-access.store');
 
 Route::get('/', static fn () => Inertia::render('welcome'))->name('home');
 Route::get('services', [ServiceController::class, 'index'])->name('service.index');

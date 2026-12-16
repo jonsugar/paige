@@ -30,6 +30,10 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    'front_door_enabled' => env('FRONT_DOOR_ENABLED', false),
+
+    'production_password' => env('PRODUCTION_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode

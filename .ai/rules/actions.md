@@ -22,10 +22,13 @@ Inject Action dependencies through constructor-promoted private properties; omit
 Wrap complex operations involving multiple models in `DB::transaction()` within the Action; consult search-docs for API details.
 
 ## Write models directly in Actions
+
 Use Eloquent directly in Actions to create, update and delete models. Do not introduce a repository layer for these operations.
 
 ## Pass Action input as associative arrays
+
 Pass groups of user attributes or credentials to Actions as associative arrays. Document each array parameter as `array<string, mixed>`.
 
 ## Declare Actions and controllers as readonly classes
+
 Declare Actions and controllers as `readonly` classes, even when they have no properties.
