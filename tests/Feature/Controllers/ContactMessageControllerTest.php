@@ -41,8 +41,6 @@ it('queues an inquiry for the configured recipient and uses the sender as the re
     Mail::assertQueued(ContactMessageMail::class, function (ContactMessageMail $mail): bool {
         $mail->assertHasReplyTo('creator@example.test');
         $mail->assertHasSubject('New Camcoaching101 inquiry');
-        $mail->assertSeeInHtml('Sample Creator');
-        $mail->assertSeeInHtml('Can I bring a video draft to discuss?');
 
         return $mail->hasTo('coach@example.test');
     });

@@ -31,6 +31,6 @@ final class ContactMessageMail extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        return new Content(view: 'mail.contact-message');
+        return new Content(markdown: 'mail.contact-message');
     }
 }
