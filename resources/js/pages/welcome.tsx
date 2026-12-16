@@ -5,8 +5,8 @@ import {
     CoachingServices,
     CoachingServicesStrip,
 } from '@/components/marketing/coaching-services';
+import { ContactSheetTrigger } from '@/components/marketing/contact-sheet';
 import MarketingLayout from '@/layouts/marketing-layout';
-import { create as contact } from '@/routes/contact-message';
 import { index as pricing } from '@/routes/pricing';
 import { index as services } from '@/routes/service';
 
@@ -74,7 +74,7 @@ const coachingQuestions = [
         },
         {
             question: 'How do I get in touch?',
-            answer: 'Use the Contact me link below to send your question.',
+            answer: 'Use the Contact me button below to send your question.',
         },
     ],
 ];
@@ -282,12 +282,9 @@ export default function Welcome() {
                     </div>
                     <p className="text-center text-lg font-semibold">
                         Still have a question?{' '}
-                        <Link
-                            href={contact()}
-                            className="coaching-link text-coaching-purple"
-                        >
+                        <ContactSheetTrigger className="coaching-link text-coaching-purple">
                             Contact me
-                        </Link>
+                        </ContactSheetTrigger>
                         .
                     </p>
                 </div>

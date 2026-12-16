@@ -1,10 +1,6 @@
-import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { Head } from '@inertiajs/react';
+import ContactForm from '@/components/marketing/contact-form';
 import MarketingLayout from '@/layouts/marketing-layout';
-import { store } from '@/routes/contact-message';
-
-const inputClasses =
-    'w-full rounded-lg border border-coaching-ink/45 bg-white px-3 py-2.5 text-base text-coaching-ink';
 
 export default function ContactMessageCreate({
     canSendMessage,
@@ -37,115 +33,11 @@ export default function ContactMessageCreate({
                         {status}
                     </p>
                 )}
-                {canSendMessage ? (
-                    <Form
-                        {...store.form()}
-                        resetOnSuccess
-                        className="flex max-w-2xl flex-col gap-5"
-                    >
-                        {({ errors, processing }) => (
-                            <>
-                                {errors.delivery && (
-                                    <InputError
-                                        message={errors.delivery}
-                                        role="alert"
-                                    />
-                                )}
-                                <div className="flex flex-col gap-2">
-                                    <label
-                                        htmlFor="contact-name"
-                                        className="font-black"
-                                    >
-                                        Name
-                                    </label>
-                                    <input
-                                        id="contact-name"
-                                        name="name"
-                                        autoComplete="name"
-                                        maxLength={120}
-                                        required
-                                        aria-invalid={Boolean(errors.name)}
-                                        aria-describedby={
-                                            errors.name
-                                                ? 'contact-name-error'
-                                                : undefined
-                                        }
-                                        className={inputClasses}
-                                    />
-                                    <InputError
-                                        id="contact-name-error"
-                                        message={errors.name}
-                                    />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label
-                                        htmlFor="contact-email"
-                                        className="font-black"
-                                    >
-                                        Email
-                                    </label>
-                                    <input
-                                        id="contact-email"
-                                        type="email"
-                                        name="email"
-                                        autoComplete="email"
-                                        maxLength={254}
-                                        required
-                                        aria-invalid={Boolean(errors.email)}
-                                        aria-describedby={
-                                            errors.email
-                                                ? 'contact-email-error'
-                                                : undefined
-                                        }
-                                        className={inputClasses}
-                                    />
-                                    <InputError
-                                        id="contact-email-error"
-                                        message={errors.email}
-                                    />
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <label
-                                        htmlFor="contact-message"
-                                        className="font-black"
-                                    >
-                                        Message
-                                    </label>
-                                    <textarea
-                                        id="contact-message"
-                                        name="message"
-                                        maxLength={5000}
-                                        rows={7}
-                                        required
-                                        aria-invalid={Boolean(errors.message)}
-                                        aria-describedby={
-                                            errors.message
-                                                ? 'contact-message-error'
-                                                : undefined
-                                        }
-                                        className={inputClasses}
-                                    />
-                                    <InputError
-                                        id="contact-message-error"
-                                        message={errors.message}
-                                    />
-                                </div>
-                                <button
-                                    type="submit"
-                                    disabled={processing}
-                                    className="coaching-button cursor-pointer coaching-button-gold disabled:cursor-wait disabled:opacity-75"
-                                >
-                                    {processing ? 'Sending…' : 'Send message'}
-                                </button>
-                            </>
-                        )}
-                    </Form>
-                ) : (
-                    <p className="text-lg">
-                        The contact form is currently unavailable. Please try
-                        again later.
-                    </p>
-                )}
+                <ContactForm
+                    canSendMessage={canSendMessage}
+                    idPrefix="contact-page"
+                    showSuccessMessage={false}
+                />
             </section>
         </MarketingLayout>
     );

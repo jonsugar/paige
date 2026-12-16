@@ -1,7 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import CoachingPricing from '@/components/marketing/coaching-pricing';
+import { ContactSheetTrigger } from '@/components/marketing/contact-sheet';
 import MarketingLayout from '@/layouts/marketing-layout';
-import { create as contact } from '@/routes/contact-message';
 
 export default function PricingIndex() {
     return (
@@ -19,12 +19,9 @@ export default function PricingIndex() {
                     Tell me what you are working on and what you would like help
                     with.
                 </p>
-                <Link
-                    href={contact()}
-                    className="coaching-button coaching-button-gold"
-                >
+                <ContactSheetTrigger className="coaching-button coaching-button-gold">
                     Contact me
-                </Link>
+                </ContactSheetTrigger>
             </section>
         </MarketingLayout>
     );

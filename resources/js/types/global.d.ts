@@ -11,6 +11,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            contactFormAvailable: boolean;
             [key: string]: unknown;
             laravelPulse: DeveloperTool;
             laravelTelescope: DeveloperTool;

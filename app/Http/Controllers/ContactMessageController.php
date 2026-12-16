@@ -45,6 +45,6 @@ final readonly class ContactMessageController
                 ->withErrors(['delivery' => __('Your message could not be sent. Please try again in a moment.')]);
         }
 
-        return to_route('contact-message.create')->with('contact-status', __('Your message was submitted.'));
+        return back()->with('contact-status', __('Your message was submitted.'));
     }
 }

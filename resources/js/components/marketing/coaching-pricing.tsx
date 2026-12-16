@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
+import { ContactSheetTrigger } from '@/components/marketing/contact-sheet';
 import { cn } from '@/lib/utils';
-import { create as contact } from '@/routes/contact-message';
 import { index as pricing } from '@/routes/pricing';
 
 const tierPlaceholders = ['Tier A', 'Tier B', 'Tier C'];
@@ -50,28 +50,32 @@ export default function CoachingPricing({
                                     {title}
                                 </h3>
                                 <p>Details to be confirmed</p>
-                                <Link
-                                    href={
-                                        onPricingPage
-                                            ? contact()
-                                            : `${pricing().url}#${id}`
-                                    }
-                                    className={cn(
-                                        'coaching-button',
-                                        index === 1
-                                            ? 'coaching-button-outline'
-                                            : 'coaching-button-gold',
-                                    )}
-                                    aria-label={
-                                        onPricingPage
-                                            ? 'Ask about coaching'
-                                            : `View ${title}`
-                                    }
-                                >
-                                    {onPricingPage
-                                        ? 'Ask about coaching'
-                                        : 'View tier'}
-                                </Link>
+                                {onPricingPage ? (
+                                    <ContactSheetTrigger
+                                        className={cn(
+                                            'coaching-button',
+                                            index === 1
+                                                ? 'coaching-button-outline'
+                                                : 'coaching-button-gold',
+                                        )}
+                                        aria-label="Ask about coaching"
+                                    >
+                                        Ask about coaching
+                                    </ContactSheetTrigger>
+                                ) : (
+                                    <Link
+                                        href={`${pricing().url}#${id}`}
+                                        className={cn(
+                                            'coaching-button',
+                                            index === 1
+                                                ? 'coaching-button-outline'
+                                                : 'coaching-button-gold',
+                                        )}
+                                        aria-label={`View ${title}`}
+                                    >
+                                        View tier
+                                    </Link>
+                                )}
                             </article>
                         );
                     })}
