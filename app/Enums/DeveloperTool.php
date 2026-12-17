@@ -12,8 +12,8 @@ enum DeveloperTool: string
     case Queue = 'queue';
     case LaravelLogs = 'laravel-logs';
     case BrowserLogs = 'browser-logs';
-    case RedisCompatible = 'redis-compatible';
-    case S3Compatible = 's3-compatible';
+    // case RedisCompatible = 'redis-compatible';
+    // case S3Compatible = 's3-compatible';
 
     public static function registerAll(): void
     {
