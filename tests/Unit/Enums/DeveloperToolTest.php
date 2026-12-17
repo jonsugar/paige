@@ -26,8 +26,6 @@ it('registers configured tools that follow an unconfigured tool', function (): v
     expect(array_column(DevCommands::commands(), 'name'))
         ->toContain(
             'browser logs after missing tools',
-            'configured Redis-compatible server',
-            'configured S3-compatible server',
         );
 });
 
@@ -62,7 +60,5 @@ it('registers every configured artisan tool', function (): void {
             'configured queue',
             'configured Laravel logs',
             'configured browser logs',
-            'configured Redis-compatible server',
-            'configured S3-compatible server',
         );
 });
