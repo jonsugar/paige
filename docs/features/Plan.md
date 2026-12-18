@@ -1,8 +1,8 @@
 ## Technical Foundations
 
 - [x] Use database driver for caching.
-- [ ] Use database driver for queues.
-- [ ] Move pulse to require-dev as cloud has metrics built-in
+- [x] Use database driver for queues.
+- [x] Move pulse to require-dev as cloud has metrics built-in
 
 ## Contact Form
 
